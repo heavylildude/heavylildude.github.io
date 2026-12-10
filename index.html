@@ -1,500 +1,746 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="icon/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="icon/favicon.svg" />
-  <link rel="shortcut icon" href="icon/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="HLD Terminal" />
-  <link rel="manifest" href="icon/site.webmanifest" />
-  <title>hello@hld</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin:0;
-      padding:0;
-      box-sizing: border-box;
-      font-family: 'Space Mono', monospace;
-      font-size: 14px;
-      font-weight: 600;
-      text-shadow: 0 0px 2px hsl(33.23deg 67.98% 70.96%);
-      line-height: 1.3em;
-    }
-    body {
-      background-color: #272A36;
-      color: #F5F3F1;
-      background: linear-gradient(to top, #272a36, #1c1f2b, #272a36, #3b4159);
-      background-size: cover;
-      background-size: 100% 3px;
-    }
-    main {
-      width: 100%;
-      padding: 20px;
-      max-width: 720px;
-    }
-    .ln {
-      color: #FFCC00;
-      display: inline-block;
-      width: 50px;
-    }
-    .command {
-      color: #FF0000;
-    }
-    .keyword {
-      color: #00FFFF;
-    }
-    .string {
-      color: #FFA500;
-    }
-    .header {
-      padding: 0 20px;
-      height: 25px;
-      margin: 0;
-      background-color: #F5F3F1;
-      border-top-left-radius: 5px;
-      border-top-right-radius: 5px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-    .prompt {
-      display: grid;
-      grid-template-columns: auto auto 1fr;
-      column-gap: 7px;
-      padding-top: 10px;
-    }
-    #null {
-     padding-top: 10px;
-    }
-    input {
-      background-color: transparent;
-      color: #F5F3F1;
-      border: none;
-    }
-    input:focus {
-      outline: none;
-    }
-    .sectionTitle {
-      color: gold;
-      font-size: 18px;
-      padding-bottom: 5px;
-      
-    }
-    .info {
-      font-size: 11px;
-      font-weight: normal;
-      color: #868da7;
-      text-shadow: none;
-    }
-    .title {
-      color: #eeb7eb;
-    }
-    .title.soc {
-      color: white;
-      display:inline-block; width: 115px
-    }
-    .error {
-      color: #ff8383;
-    }
-    .command {
-      color: #68ff99;
-    }
-    .common {
-      margin-bottom: 8px;
-    }
-    .hidden {
-      display: none;
-    }
-    .prcommand {
-      color: white;
-    }
-    a {
-      font: inherit;
-      color: inherit;
-      text-decoration: none;
-    }
-    u {
-      cursor: pointer;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christo Wahyudi (heavylildude), full-stack developer and designer</title>
+<meta name="description" content="Profile of Christo Wahyudi, full-stack developer, designer and typographer. Selected client work, teaching, talks, awards and open-source projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2f0eb;
+    --ink: #111110;
+    --muted: #6d6b66;
+    --rule: #c4c0b8;
+    --rule-soft: #d8d4cc;
+    --red: #d9271b;
+    --gutter: clamp(14px, 2.2vw, 32px);
+    --page: clamp(20px, 4.2vw, 72px);
+    --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
 
-    @media (max-width: 600px) {
-      * {
-        font-size: 13px;
-      }
-      .title.soc {
-        width: 100%;
-        padding-top: 5px;
-      }
-      main {
-        padding: 10px;
-      }
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: clamp(1rem, 0.94rem + 0.22vw, 1.0625rem);
+    line-height: 1.5;
+    font-feature-settings: "cv05" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--red); color: #fff; }
+
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 16px;
+    z-index: 100;
+  }
+  .skip:focus { left: 12px; top: 12px; }
+
+  .page {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding-inline: var(--page);
+    border-top: 3px solid var(--ink);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    color: var(--red);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    padding-top: clamp(28px, 5vw, 64px);
+    padding-bottom: clamp(24px, 3vw, 44px);
+  }
+
+  .hero-top {
+    align-items: baseline;
+    padding-bottom: clamp(20px, 3vw, 40px);
+  }
+
+  .hero-top span:nth-child(1) { grid-column: 1 / 5; }
+  .hero-top span:nth-child(2) { grid-column: 5 / 10; }
+  .hero-top .stamp { grid-column: 10 / 13; text-align: right; }
+
+  h1 {
+    font-size: clamp(2.9rem, 17vw, 11.5rem);
+    font-weight: 700;
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    margin-inline-start: -0.055em;
+  }
+
+  h1 .line { display: block; }
+
+  .hero-lead {
+    align-items: start;
+    padding-top: clamp(24px, 4vw, 56px);
+    border-top: 1px solid var(--ink);
+  }
+
+  .hero-lead .deck {
+      grid-column: 1 / 8;
+      font-size: clamp(1.25rem, 1rem + 1.1vw, 1.5rem);
+      line-height: 1.24;
+      letter-spacing: -0.018em;
+      font-weight: 400;
+      max-width: 50ch;
+  }
+
+  .hero-lead .deck strong { font-weight: 600; }
+
+  .facts {
+    grid-column: 9 / 13;
+    border-top: 1px solid var(--rule);
+    font-size: 0.8125rem;
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .facts dt { color: var(--muted); }
+  .facts dd { font-variant-numeric: tabular-nums; }
+
+  .mark {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: var(--red);
+    margin-inline-end: 6px;
+  }
+
+  /* ---------- sections ---------- */
+
+  .section {
+    padding-block: clamp(40px, 6vw, 88px);
+    border-top: 1px solid var(--ink);
+    scroll-margin-top: 16px;
+  }
+
+  .sec-head { grid-column: 1 / 4; }
+
+  .sec-head .label {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding-top: 4px;
+  }
+
+  .sec-head .label .num { font-size: 0.6875rem; }
+
+  .sec-body { grid-column: 5 / 13; }
+
+  .sec-body > p + p { margin-top: 1.15em; }
+
+  .sec-body p { max-width: 62ch; }
+
+  .sec-body .kicker {
+    font-size: clamp(1.5rem, 1.15rem + 1vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    max-width: 24ch;
+    margin-bottom: 1.1em;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+    margin-top: 2.2em;
+  }
+
+  .two-col h3 {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .two-col p { font-size: 0.9375rem; line-height: 1.45; }
+
+  /* ---------- projects ---------- */
+
+  .projects { border-top: 1px solid var(--ink); }
+  .sec-body .projects { margin-top: 1.8em; }
+
+  .project {
+    border-bottom: 1px solid var(--rule);
+    padding-block: clamp(16px, 2vw, 26px);
+    transition: background-color 160ms linear;
+  }
+
+  .project:hover { background: #e9e6df; }
+
+  .project:hover .p-num { color: var(--red); }
+
+  .project .inner {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+
+  .p-num {
+    grid-column: 1 / 2;
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    padding-top: 0.45em;
+  }
+
+  .p-name { grid-column: 2 / 6; }
+  .p-name h3 {
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.375rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .p-name .sector {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .p-copy { grid-column: 7 / 13; }
+  .p-copy p { font-size: 0.9375rem; line-height: 1.45; }
+
+  .p-tech {
+    margin-top: 12px;
+    font-size: 0.6875rem !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ---------- tables ---------- */
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  caption {
+    text-align: left;
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 10px;
+  }
+
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 11px 16px 11px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  thead th {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom-color: var(--ink);
+    padding-bottom: 8px;
+    min-width: 300px;
+  }
+
+  td.when {
+    width: 8.5em;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  td.kind {
+    width: 8.5em;
+    color: var(--muted);
+  }
+
+  /* ---------- teaching list ---------- */
+
+  .schools { border-top: 1px solid var(--ink); }
+
+  .school {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .school a {
+    display: grid;
+    grid-template-columns: 3em minmax(0, 1fr) auto;
+    gap: var(--gutter);
+    align-items: baseline;
+    padding: 15px 0;
+  }
+
+  .school b {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .school .where {
+    display: block;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .school .arrow {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    transition: color 140ms linear, transform 140ms ease;
+  }
+
+  .school a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .school a:hover .arrow { color: var(--red); transform: translate(2px, -2px); }
+
+  /* ---------- contact ---------- */
+
+  .contact-grid { align-items: end; }
+
+  .contact-email {
+    grid-column: 1 / 9;
+    display: inline-block;
+    font-size: clamp(1.4rem, 1rem + 2.4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+    word-break: break-word;
+  }
+
+  .contact-email:hover { color: var(--red); }
+
+  .contact-links {
+    grid-column: 10 / 13;
+    font-size: 0.875rem;
+    text-align: right;
+  }
+
+  .contact-links li + li { margin-top: 4px; }
+  .contact-links a { border-bottom: 1px solid var(--rule); }
+  .contact-links a:hover { border-color: var(--red); color: var(--red); }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-block: 22px 30px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  footer .f1 { grid-column: 1 / 7; }
+  footer .f2 { grid-column: 7 / 10; }
+  footer .f3 { grid-column: 10 / 13; text-align: right; }
+
+  /* ---------- print crop marks ---------- */
+
+  .crop { display: none; }
+
+  @media (min-width: 1040px) {
+    .crop {
+      display: block;
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border: 0 solid var(--rule);
+      pointer-events: none;
+      z-index: 3;
     }
-  </style>
+    .crop.tl { top: 14px; left: 14px; border-top-width: 1px; border-left-width: 1px; }
+    .crop.tr { top: 14px; right: 14px; border-top-width: 1px; border-right-width: 1px; }
+    .crop.bl { bottom: 14px; left: 14px; border-bottom-width: 1px; border-left-width: 1px; }
+    .crop.br { bottom: 14px; right: 14px; border-bottom-width: 1px; border-right-width: 1px; }
+  }
+
+  /* ---------- narrow ---------- */
+
+  @media (max-width: 900px) {
+    .hero-top span:nth-child(1),
+    .hero-top span:nth-child(2) { grid-column: 1 / 7; }
+    .hero-top .stamp { grid-column: 7 / 13; }
+    .hero-lead .deck { grid-column: 1 / 13; }
+    .facts { grid-column: 1 / 13; margin-top: 26px; }
+    .sec-head { grid-column: 1 / 13; margin-bottom: 20px; }
+    .sec-head .label { padding: 0; }
+    .sec-body { grid-column: 1 / 13; }
+    .two-col { grid-template-columns: 1fr; gap: 0; }
+    .two-col div + div { margin-top: 26px; }
+    .project .inner { row-gap: 10px; }
+    .p-num { grid-column: 1 / 2; }
+    .p-name { grid-column: 2 / 13; }
+    .p-copy { grid-column: 2 / 13; }
+    .contact-email { grid-column: 1 / 13; }
+    .contact-links { grid-column: 1 / 13; text-align: left; margin-top: 24px; }
+    footer .f1 { grid-column: 1 / 13; }
+    footer .f2 { grid-column: 1 / 7; margin-top: 8px; }
+    footer .f3 { grid-column: 7 / 13; margin-top: 8px; }
+  }
+
+  @media (max-width: 620px) {
+    table { font-size: 0.875rem; }
+    td.kind, thead th:nth-child(3) { display: none; }
+    td.when { width: 6.2em; }
+    .school a { grid-template-columns: 2em minmax(0, 1fr) auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+
+  @media print {
+    :root { --paper: #fff; }
+    body { font-size: 10.5pt; }
+    .crop, .skip { display: none; }
+    .page { max-width: none; padding: 0; border-top-width: 1pt; }
+    .section { break-inside: avoid; padding-block: 18pt; }
+    .project:hover { background: none; }
+    a { text-decoration: underline; }
+  }
+</style>
 </head>
 <body>
-  <main  id="cmdcont">
-    <section id="terminal">
-      <div class="command"><span class="ln" style="font-weight: normal; color: white">******</span> <span class="error" id="date"></span></div>
-      <div class="title"><span class="ln" style="font-weight: normal; color: white">******</span> 3051GW.(CWR022) - 82.09 Cols<br><span class="ln" style="font-weight: normal; color: white">******</span> <span class="string">00001 00404 Scroll ==> CSR</span></div><br>
-      <pre>██╗  ██╗██╗     ██████╗ 
-██║  ██║██║     ██╔══██╗
-███████║██║     ██║  ██║
-██╔══██║██║     ██║  ██║
-██║  ██║███████╗██████╔╝
-╚═╝  ╚═╝╚══════╝╚═════╝ </pre><br><span class="ln">000001</span> <span class="keyword">>> Welcome ©/-\/V '/9µ 12€q|> +/-/|§?</span><br>
-      <span class="ln">000002</span> <span class="command">// System Online //</span><br>
-      <span class="ln">000003</span> <span class="command">// Guest Mode Engaged//</span><br>
-      <span class="ln">000004</span> <br>
-      <span class="ln">000005</span> <span class="keyword">>> User Profile:</span><br>
-      <span class="ln">000006</span> Codename: <span style="color: #ff8383">heavylildude [hld]</span><br>
-      <span class="ln">000007</span> Occupation: <span style="color: #eeb7eb">superuser</span><br>
-      <span class="ln">000008</span> Email:  <span class="string"><a href="mailto:heavylildude@gmail.com">heavylildude@gmail.com</a></span><br>
-      <span class="ln">000009</span> <br>
-      <span class="ln">000010</span> <span class="keyword">>> System Commands:</span><br>
-      <span class="ln">000011</span> You can start with <span class="command" onclick="document.getElementById('usrinp').value='about';clckcmd('about');">'<u>about</u>'</span> or <span class="command" onclick="document.getElementById('usrinp').value='contact';clckcmd('contact');">'<u>contact</u>'</span><br>
-      <span class="ln">000012</span> or type <span class="command" onclick="document.getElementById('usrinp').value='help';clckcmd('help');">'<u>help</u>'</span> to see lists of available commands.<br>
+<div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+<a class="skip" href="#profile">Skip to content</a>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="grid hero-top">
+      <span class="label">Profile / 2026</span>
+      <span class="label"><span class="mark" aria-hidden="true"></span>heavylildude</span>
+      <span class="label stamp">Christo Wahyudi</span>
+    </div>
+
+    <h1>
+      <span class="line">Christo</span>
+      <span class="line" style="padding-bottom: 50px;">Wahyudi</span>
+    </h1>
+
+    <div class="grid hero-lead">
+      <p class="deck"><strong>System Architect</strong> who enjoys questioning reality, tolerates paradoxes, has a playful relationship with truth, and won’t freak out when the conversation jumps from Advaita Vedanta to AI architecture to Javanese mysticism.</p>
+
+      <dl class="facts">
+        <div><dt>Practice</dt><dd>Development, design, consulting</dd></div>
+        <div><dt>Languages</dt><dd>English, Indonesian</dd></div>
+        <div><dt>Also</dt><dd>Typography, teaching, LLM work</dd></div>
+        <div><dt>Links</dt><dd><a href="https://github.com/heavylildude">GitHub</a>, <a href="https://www.linkedin.com/in/christo-wahyudi">LinkedIn</a></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main id="profile">
+
+    <section class="section grid" aria-labelledby="s1">
+      <div class="sec-head">
+        <h2 class="label" id="s1"><span class="num">01</span> Profile</h2>
+      </div>
+      <div class="sec-body">
+        <p class="kicker">Design, engineering and delivery in one pair of hands.</p>
+        <p>A full-stack developer, designer and consultant. Work covers web, software, mobile and application development. Typographer, with type work noted by international resources.</p>
+        <p>The build decisions follow the business need. Products get made to scale, to hold secure data and to read clearly on the screen. Extra layers get cut when they add cost without a result.</p>
+        <p>Modern tooling and good user experience sit on top of plain engineering. A project ends when the client can run it without help.</p>
+      </div>
     </section>
-    <div class="prompt">
-      <span class="title">guest<span style="color: white">@hld:</span> ~$</span> <input autocomplete="off" id="usrinp"/>
-    </div>
-    <span class="info">Left-click/tap on the screen to re-focus on text input.<br>Type <span class="command" style="font: inherit; color: inherit; text-shadow: none;" onclick="document.getElementById('usrinp').value='help';clckcmd('help');">'<u style="font: inherit; text-shadow: none;">help</u>'</span> to see list of available commands<br>or <span class="command" style="font: inherit; color: inherit; text-shadow: none;" onclick="clckcmd('reboot');">'<u style="font: inherit; text-shadow: none;">reboot</u>'</span> to restart terminal.</span><br><br><br><br><br><br><br>
+
+    <section class="section grid" aria-labelledby="s2">
+      <div class="sec-head">
+        <h2 class="label" id="s2"><span class="num">02</span> Approach</h2>
+      </div>
+      <div class="sec-body">
+        <p class="kicker">Start with the problem. Pick the tool after.</p>
+        <p>Every engagement starts with the outcome the client needs and the constraint that makes it hard: a deadline, a legacy system, a small team, a budget. A technical plan gets written against those facts.</p>
+        <p>Innovation earns its place when it removes work later. A new framework has to pay back in speed, safety or maintenance, or it stays out of the stack.</p>
+        <div class="two-col">
+          <div>
+            <h3>What drives the work</h3>
+            <p>Efficiency, accuracy and a result the client can measure. Technology should take work off the user's hands.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section grid" aria-labelledby="s3">
+      <div class="sec-head">
+        <h2 class="label" id="s3"><span class="num">03</span> Method</h2>
+      </div>
+      <div class="sec-body">
+        <p>Collaboration and transparency run the consulting work. Short feedback loops and clear reporting keep the client's intent intact from the first sketch to the last release.</p>
+        <p>Discovery, prototype, build, deploy, maintain. Christo stays on the tools through each stage and answers for the delivery. Agile practice keeps scope changes priced and scheduled before they enter the build.</p>
+        <p>Hands-on from the first day. The person who plans the system is the person who ships it.</p>
+      </div>
+    </section>
+
+    <section class="section grid" aria-labelledby="s4">
+      <div class="sec-head">
+        <h2 class="label" id="s4"><span class="num">04</span> Selected work</h2>
+      </div>
+      <div class="sec-body">
+        <p>Recent engagements across many different sectors:</p>
+
+        <ol class="projects">
+          <li class="project">
+            <div class="inner">
+              <div class="p-num">01</div>
+              <div class="p-name">
+                <h3>Bahana TCW Investment Management</h3>
+                <span class="sector">Asset management, state joint venture</span>
+              </div>
+              <div class="p-copy">
+                <p>Built BahanaLink version 2.0 and a set of holding-company applications. The work centred on investor experience and reliable daily operations.</p>
+                <p class="p-tech">JavaScript, React, PHP, .NET, HTML5, MsSQL, MySQL, Firebase, CI/CD</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="project">
+            <div class="inner">
+              <div class="p-num">02</div>
+              <div class="p-name">
+                <h3>FIFGROUP</h3>
+                <span class="sector">Consumer financing</span>
+              </div>
+              <div class="p-copy">
+                <p>Delivered WebXR and WebGL experiences, mobile applications and progressive web apps for a large financing company.</p>
+                <p class="p-tech">JavaScript, WebXR, WebGL, HTML5, CSS3, Node.js, React Native, PWA, CRM</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="project">
+            <div class="inner">
+              <div class="p-num">03</div>
+              <div class="p-name">
+                <h3>PT ASABRI (Persero)</h3>
+                <span class="sector">Pension and insurance, state owned</span>
+              </div>
+              <div class="p-copy">
+                <p>Engineered secure platforms for pension and insurance services used by military, police and Ministry of Defence personnel.</p>
+                <p class="p-tech">JavaScript, React, PHP, .NET, HTML5, MsSQL, MySQL, Firebase, CI/CD</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="project">
+            <div class="inner">
+              <div class="p-num">04</div>
+              <div class="p-name">
+                <h3>ASWARA</h3>
+                <span class="sector">National Academy of Arts, Culture and Heritage, Malaysia</span>
+              </div>
+              <div class="p-copy">
+                <p>Built augmented reality pieces that put cultural material into an interactive setting for students and visitors.</p>
+                <p class="p-tech">JavaScript, AR.js, WebGL, HTML5, CSS3, Three.js, A-Frame</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="project">
+            <div class="inner">
+              <div class="p-num">05</div>
+              <div class="p-name">
+                <h3>Kalasan Baby</h3>
+                <span class="sector">Culinary brand, family business</span>
+              </div>
+              <div class="p-copy">
+                <p>Designed and built the digital side of a growing restaurant brand: web application, database and ERP features that run ordering, stock and reporting.</p>
+                <p class="p-tech">PWA, MySQL, Node.js, Laravel (Illuminate), PHP</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section grid" aria-labelledby="s5">
+      <div class="sec-head">
+        <h2 class="label" id="s5"><span class="num">05</span> Skills</h2>
+      </div>
+      <div class="sec-body">
+        <div class="two-col" style="margin-top:0">
+          <div>
+            <h3>Programming</h3>
+            <p>JavaScript, CSS, HTML, PHP, Bash, C#, LSL</p>
+          </div>
+          <div>
+            <h3>Design and creative tools</h3>
+            <p>Blender, After Effects, InDesign, Illustrator, Photoshop</p>
+          </div>
+          <div>
+            <h3>Languages</h3>
+            <p>English, Indonesian. Basic Javanese, Spanish and French.</p>
+          </div>
+          <div>
+            <h3>Typographic work</h3>
+            <p>Type design and lettering, with work noted by international type resources.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section grid" aria-labelledby="s6">
+      <div class="sec-head">
+        <h2 class="label" id="s6"><span class="num">06</span> Teaching</h2>
+      </div>
+      <div class="sec-body">
+        <p>Curriculum development and studio teaching across design and tech programs.</p>
+        <div class="schools" style="margin-top:1.8em">
+          <div class="school">
+            <a href="https://raffles-iao.com/our_campus/raffles_institute_of_higher_education_jakarta/" target="_blank" rel="noopener">
+              <span class="num">01</span>
+              <span><b>Raffles Institute of Higher Education</b><span class="where">Jakarta, Indonesia. Design and business programs.</span></span>
+              <span class="arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+          <div class="school">
+            <a href="https://www.uph.edu/en/homepage/" target="_blank" rel="noopener">
+              <span class="num">02</span>
+              <span><b>Universitas Pelita Harapan</b><span class="where">Indonesia. English-taught programs and multidisciplinary curriculum.</span></span>
+              <span class="arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+          <div class="school">
+            <a href="https://www.shiksha.com/college/the-gurukul-school-of-design-jaipur-56545/admission" target="_blank" rel="noopener">
+              <span class="num">03</span>
+              <span><b>Gurukul School of Design</b><span class="where">Jaipur, India. Bachelor of Design specialisations.</span></span>
+              <span class="arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+          <div class="school">
+            <a href="https://www.umn.ac.id/" target="_blank" rel="noopener">
+              <span class="num">04</span>
+              <span><b>Universitas Multimedia Nusantara</b><span class="where">Indonesia. ICT and media programs.</span></span>
+              <span class="arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section grid" aria-labelledby="s7">
+      <div class="sec-head">
+        <h2 class="label" id="s7"><span class="num">07</span> Talks and awards</h2>
+      </div>
+      <div class="sec-body">
+        <table>
+          <caption>Selected engagements, newest first</caption>
+          <thead>
+            <tr><th scope="col" style="width:50px; min-width: 50px;">Date</th><th scope="col">Event and role</th><th scope="col">Place</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="when">Sep 2020</td><td>Keynote, Get Ready for Industry 4.0</td><td class="kind">Sekolah Victory Plus, Indonesia</td></tr>
+            <tr><td class="when">Aug 2020</td><td>Keynote, ASEAN Digital Art Society (ASEDAS)</td><td class="kind">Universitas Esa Unggul International, Indonesia</td></tr>
+            <tr><td class="when">Jan 2014</td><td>Keynote, Design Roundtable</td><td class="kind">Universitas Pelita Harapan, Indonesia</td></tr>
+            <tr><td class="when">Jan 2012</td><td>Gold Award, International Star Award for Quality</td><td class="kind">International Quality Convention, Imarpress, Geneva</td></tr>
+            <tr><td class="when">Jan 2011</td><td>Keynote, Plaza Design Seminar</td><td class="kind">Bina Nusantara University, Indonesia</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section grid" aria-labelledby="s8">
+      <div class="sec-head">
+        <h2 class="label" id="s8"><span class="num">08</span> Artificial Intelligence</h2>
+      </div>
+      <div class="sec-body">
+        <p><b>Synth</b> is a persistent synthetic digital entity built around you or your organization. One identity, one memory, one set of capabilities, available through the channels your people already use.</p>
+        <div class="two-col">
+          <div>
+            <h3>Product Info</h3>
+            <p><a href="https://synth.heavylildu.de/" target="_blank" rel="noopener">synth.heavylildu.de/</a></p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section grid" aria-labelledby="s9">
+      <div class="sec-head">
+        <h2 class="label" id="s9"><span class="num">09</span> Contact</h2>
+      </div>
+      <div class="sec-body">
+        <div class="grid contact-grid">
+          <a class="contact-email" href="mailto:heavylildude@gmail.com">heavylildude@gmail.com</a>
+          <ul class="contact-links">
+            <li><a href="https://www.linkedin.com/in/christo-wahyudi" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/heavylildude" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
   </main>
-  <div class="hidden" id="promptClone">
-    <span class="title">guest<span style="color: white">@hld:</span> ~$</span> <span class="promtCloneInput"></span><br><span class="info">Left-click/tap on the screen to re-focus on text input.</span>
-    <div class="promtCloneContent"></div>
-  </div>
 
-<!-- \\\\ -->
+  <footer class="grid">
+    <span class="f1">Christo Wahyudi, December 2026</span>
+    <span class="f2"></span>
+    <span class="f3">heavylildude</span>
+  </footer>
 
-  <div class="hidden" id="help">
-    <div class="sectionTitle">Chuck in any of these commands: </div>
-    <div class="common">
-      <div>
-        <span class="command">about</span>:
-        <div class="common">A lil’ bit about hld</div> 
-      </div>
-      <div>
-        <span class="command">contact/social</span>:
-        <div class="common">Contact infos + socials</div> 
-      </div>
-      <div>
-        <span class="command">skills</span>:
-        <div class="common">The tools hld works with</div> 
-      </div>
-      <div>
-        <span class="command">edu</span>:
-        <div class="common">hld’s service in the educational field</div> 
-      </div>
-      <div>
-        <span class="command">exp</span>:
-        <div class="common">Where hld has put in the grind</div> 
-      </div>
-      <div>
-        <span class="command">projects</span>:
-        <div class="common">Some of hld’s dope creations</div> 
-      </div>
-      <div>
-        <span class="command">calc</span>:
-        <div class="common">Yes, we have calculator. Usage example: calc 1 + 1</div> 
-      </div>
-      <div>
-        <span class="command">clear</span>:
-        <div class="common">Wipes the terminal history clean</div> 
-      </div>
-      <div>
-        <span class="command">reboot</span>:
-        <div class="common">Full system reboot</div> 
-      </div>
-    </div>
-  </div>
-
-  <div class="hidden" id="projects">
-    <div class="sectionTitle">Proyectos: </div>
-    <div class="common">
-      <span class="title">Proyecto 1 </span> - <a href="https://github.com/user/proyecto" target="_blank"><span class="command">Link a github</span> </a>
-    </div>
-    <div class="common">
-      <span class="title">Proyecto 2 </span> - <a href="https://github.com/user/proyecto" target="_blank"><span class="command">Link a github</span> </a>
-    </div>
-    <div class="common">
-      <span class="title">Proyecto 3 </span> - <a href="https://github.com/user/proyecto" target="_blank"><span class="command">Link a github</span> </a>
-    </div>
-  </div>
-
-  <div class="hidden" id="skills">
-    <div class="sectionTitle">Skills: </div>
-    <div class="common">
-      <div>
-        <span class="command">Programming</span>:
-        <div class="common">
-          <span class="title">JavaScript | </span>
-          <span class="title">CSS | </span>
-          <span class="title">HTML | </span>
-          <span class="title">PHP | </span>
-          <span class="title">Bash | </span>
-          <span class="title">C# | </span>
-          <span class="title">LSL</span>
-        </div> 
-      </div>
-      <div>
-        <span class="command">Design</span>:
-        <div class="common">
-          <span class="title">Blender | </span>
-          <span class="title">After Effect | </span>
-          <span class="title">Indesign | </span>
-          <span class="title">Illustrator | </span>
-          <span class="title">Photoshop</span>
-        </div> 
-      </div>
-      <div>
-        <span class="command">Languages</span>:
-        <div class="common">
-          <span class="title">English | </span>
-          <span class="title">Indonesian | </span>
-          <span class="title">Javanese (basic) | </span>
-          <span class="title">Spanish (basic) | </span>
-          <span class="title">French (basic)</span>
-        </div> 
-      </div>
-    </div>
-  </div>
-  <!--  -->
-  <div class="hidden" id="about">
-    <div class="sectionTitle">Living in Technology and Innovation</div>
-      <div class="common">A seasoned full-stack developer, designer, and consultant with a robust background in web, software, mobile, and application development. His expertise extends to typography, 
-        where he is recognized as a typographer and acknowledged by <span class="command"><a href="https://luc.devroye.org/fonts-58817.html" target="_blank" title="Click to follow link"><u>international institution</u></a></span>.
-Beyond development, he serves as an adjunct professor at several <span class="command" onclick="document.getElementById('usrinp').value='edu';clckcmd('edu');"><u>universities</u></span> in Asia, sharing his knowledge and mentoring the next generation of technology professionals. His passion for continuous learning keeps him at the forefront of industry advancements. On his spare time, he's also a commisioned creator in several metaverses, specializing in scripting and digital item development, demonstrating his ability to merge creativity with technical expertise.
-      </div><br><span class="command" onclick="document.getElementById('usrinp').value='vision';clckcmd('vision');"><u>Click to read his vision >></u></span>
-  </div>
-  <div class="hidden" id="vision">
-    <div class="sectionTitle">Vision and Approach</div>
-      <div class="common">At the core of his work is a commitment to innovation, efficiency, and excellence. He approaches every project with a problem-solving mindset, striving to exceed expectations by delivering scalable, 
-      secure, and user-friendly solutions. Whether developing a high-performance web application or designing a seamless mobile experience, he ensures that technology empowers rather than complicates. He believes in the balance between 
-    cutting-edge advancements and practical implementation, tailoring his approach to meet the unique needs of each project. His goal is to develop solutions that not only solve immediate challenges but also foster long-term growth and sustainability.</div> 
-    <br><span class="command" onclick="document.getElementById('usrinp').value='strategy';clckcmd('strategy');"><u>Click to read his approaches >></u></span>
-  </div>
-  <div class="hidden" id="strategy">
-    <div class="sectionTitle">Project Excellence</div>
-      <div class="common">Collaboration and transparency are key to his consulting approach. By maintaining clear communication, agile development practices, and adaptability, he ensures that client visions are transformed into impactful digital solutions. His ability to align technical strategy with business objectives makes him a trusted partner for startups and established enterprises alike.
-From concept to execution, he remains hands-on, embedding quality, efficiency, and innovation into every stage of development. His focus is not only on delivering exceptional digital solutions but also on building lasting relationships based on trust, reliability, and shared success.</div> 
-  </div>
-  <!--  -->
-  <div class="hidden" id="edu">
-    <div class="sectionTitle">Adjunct Professor: </div>
-    <div class="common">
-      <span class="title"><a href="https://raffles-iao.com/our_campus/raffles_institute_of_higher_education_jakarta/" target="_blank" title="Click to follow link"><u>Raffles Institute of Higher Education</u></a></span><br><span class="command">Indonesia · 2018-Present</span>
-      <div class="common">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odit harum beatae autem, sit dolorem vitae doloremque explicabo cupiditate, architecto iusto odio culpa facilis voluptatem saepe quis fugiat minus enim qui!
-      </div><br>
-    </div>
-    <div class="common">
-      <span class="title"><a href="https://www.uph.edu/en/homepage/" target="_blank" title="Click to follow link"><u>Universitas Pelita Harapan</u></a></span><br><span class="command">Indonesia · 2008-Present</span>
-      <div class="common">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odit harum beatae autem, sit dolorem vitae doloremque explicabo cupiditate, architecto iusto odio culpa facilis voluptatem saepe quis fugiat minus enim qui!
-      </div><br>
-    </div>
-    <div class="common">
-      <span class="title"><a href="https://www.shiksha.com/college/the-gurukul-school-of-design-jaipur-56545/admission" target="_blank" title="Click to follow link"><u>Gurukul School of Design</u></a></span><br><span class="command">India · 2020</span>
-      <div class="common">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odit harum beatae autem, sit dolorem vitae doloremque explicabo cupiditate, architecto iusto odio culpa facilis voluptatem saepe quis fugiat minus enim qui!
-      </div><br>
-    </div>
-    <div class="common">
-      <span class="title"><a href="https://www.umn.ac.id/" target="_blank" title="Click to follow link"><u>Universitas Multimedia Nusantara</u></a></span><br><span class="command">Indonesia · 2011-2014</span>
-      <div class="common">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odit harum beatae autem, sit dolorem vitae doloremque explicabo cupiditate, architecto iusto odio culpa facilis voluptatem saepe quis fugiat minus enim qui!
-      </div><br>
-    </div>
-
-  <!--  -->
-  <div class="hidden" id="experience">
-    <div class="sectionTitle">Public Speaking: </div>
-    <div class="common">
-      <span class="title">Keynote Speaker - Get Ready for Industry 4.0</span><br><span class="command">Sekolah Victory Plus, Indonesia · Sep&nbsp;2020</span>
-      <div class="common">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odit harum beatae autem, sit dolorem vitae doloremque explicabo cupiditate, architecto iusto odio culpa facilis voluptatem saepe quis fugiat minus enim qui!
-      </div><br>
-    </div>
-    <div class="common">
-      <span class="title">Keynote Speaker - ASEAN Digital Art Society (ASEDAS)</span><br><span class="command">Universitas Esa Unggul International, Indonesia · Aug&nbsp;2020</span>
-      <div class="common">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odit harum beatae autem, sit dolorem vitae doloremque explicabo cupiditate, architecto iusto odio culpa facilis voluptatem saepe quis fugiat minus enim qui!
-      </div><br>
-    </div>
-    <div class="common">
-      <span class="title">Keynote Speaker - Design Roundtable</span><br><span class="command">Universitas Pelita Harapan, Indonesia · Jan&nbsp;2014</span>
-      <div class="common">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odit harum beatae autem, sit dolorem vitae doloremque explicabo cupiditate, architecto iusto odio culpa facilis voluptatem saepe quis fugiat minus enim qui!
-      </div><br>
-    </div>
-    <div class="common">
-      <span class="title">Gold Award - International Star Award for Quality</span><br><span class="command">International Quality Convention, Imarpress, Geneva · Jan&nbsp;2012</span>
-      <div class="common">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odit harum beatae autem, sit dolorem vitae doloremque explicabo cupiditate, architecto iusto odio culpa facilis voluptatem saepe quis fugiat minus enim qui!
-      </div><br>
-    </div>
-    <div class="common">
-      <span class="title">Keynote Speaker - Plaza Design Seminar</span><br><span class="command">Bina Nusantara University, Indonesia · Jan&nbsp;2011</span>
-      <div class="common">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odit harum beatae autem, sit dolorem vitae doloremque explicabo cupiditate, architecto iusto odio culpa facilis voluptatem saepe quis fugiat minus enim qui!
-      </div><br>
-    </div>
-  </div>
-
-  <!--  -->
-  <div class="hidden" id="social">
-    <div class="sectionTitle">Online Presence & Contact Info: </div>
-    <div>
-      <span class="title soc">Public Email</span><span class="command"><a href="mailto:heavylildude@gmail.com" target="_blank"><u>heavylildude@gmail.com</u></a></span>
-    </div>
-    <div>
-      <span class="title soc">Work Email</span><span class="command"><a href="mailto:sudohld@proton.me" target="_blank"><u>sudohld@proton.me</u></a></span>
-    </div>
-    <div>
-      <span class="title soc">LinkedIn</span><span class="command"><a href="https://www.linkedin.com/in/christo-wahyudi" target="_blank"><u>www.linkedin.com/in/christo-wahyudi</u></a></span>
-    </div>
-    <div>
-      <span class="title soc">Github</span><span class="command"><a href="https://github.com/heavylildude" target="_blank"><u>heavylildude</u></a></span>
-    </div>
-  </div>
-
-  <!--  -->
-  <div class="education hidden" id="education">
-    <div class="sectionTitle">Formación: </div>
-    <div class="common">
-      <span class="title">Ing. Informático - Universidad</span> <span class="command">Finalizado 2021</span>
-      <div class="common">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odit harum beatae autem, sit dolorem vitae doloremque explicabo cupiditate, architecto iusto odio culpa facilis voluptatem saepe quis fugiat minus enim qui!
-      </div> 
-    </div>
-    <div class="common">
-      <span class="title">Curso Fullstack- Online</span> <span class="command">Finalizado 2018</span>
-      <div class="common">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odit harum beatae autem, sit dolorem vitae doloremque explicabo cupiditate, architecto iusto odio culpa facilis voluptatem saepe quis fugiat minus enim qui!
-      </div> 
-    </div>
-  </div>
+</div>
 </body>
 </html>
-<script>
-const usrinp = document.getElementById('usrinp');
-const terminal = document.getElementById('terminal');
-const cmdcont = document.getElementById('cmdcont');
-const date = document.getElementById('date');
-
-usrinp.focus();
-date.innerText = new Date().toDateString()
-window.addEventListener('click', () => {usrinp.focus();usrinp.scrollIntoView({block: 'start'});});
-usrinp.addEventListener('keydown', (event) => {
-  if (event.key === "Enter") {
-    if (usrinp.value !== '') {
-      typecmd(event);
-    } else {
-      usrinp.focus();usrinp.scrollIntoView({block: 'start'});
-    }
-  }
-})
-
-const typecmd = (event) => {
-  if (event) {  
-    const promtElement = document.getElementById('promptClone').cloneNode(true);
-    promtElement.classList.remove('hidden');
-    promtElement.getElementsByClassName('promtCloneInput')[0].innerHTML = event.target.value;
-    promtElement.setAttribute('id', null);
-    promtElement.getElementsByClassName('promtCloneContent')[0].appendChild(slctcmd(event.target.value));
-    terminal.appendChild(promtElement);
-    usrinp.value = '';
-    // usrinp.scrollIntoView({block: 'start'});
-  }
-}
-
-const clckcmd = (x) => {
-  const promtElement = document.getElementById('promptClone').cloneNode(true);
-  promtElement.classList.remove('hidden');
-  promtElement.getElementsByClassName('promtCloneInput')[0].innerHTML = x;
-  promtElement.setAttribute('id', null);
-  promtElement.getElementsByClassName('promtCloneContent')[0].appendChild(slctcmd(x));
-  terminal.appendChild(promtElement);
-  usrinp.value = '';
-  // usrinp.scrollIntoView({block: 'start'});
-}
-
-const slctcmd = (command) => {
-  const lwcmd = command.toLowerCase().trim();
-  if (lwcmd.startsWith("calc ")) {
-    try {
-      const expression = command.slice(5).trim();
-      // console.log("Raw expression:", expression);
-      if (!/^[0-9+\-*/.%()\s]+$/.test(expression)) {
-        // console.log("Invalid characters found!");
-        return cre("Invalid calculation format. Example: calc 5 + 3", true);
-      }
-      const result = new Function(`return ${expression}`)();
-      // console.log("Calculation result:", result);
-      return cre(`Result: ${result}`);
-    } catch (error) {
-      // console.log("Calculation error:", error);
-      return cre("Error: Invalid calculation.", true);
-    }
-  }
-
-  switch (lwcmd) {
-    case "help":
-    case "about":
-    case "social":
-    case "skills":
-    case "edu":
-    case "vision":
-    case "experience":
-    case "projects":
-    case "strategy":
-      return getcmd(lwcmd);
-    case "exp":
-    case "experiences":
-      return getcmd("experience");
-    case "contact":
-      return getcmd("social");
-    case "clear":
-    case "clean":
-      return clearall();
-    case "reboot":
-    case "reset":
-      return window.location.reload();
-    default:
-      return nillcmd(command);
-  }
-};
-
-const cre = (text, isError = false) => {
-  const element = document.createElement("span");
-  element.innerText = text;
-  if (isError) element.classList.add("error");
-  return element;
-};
-
-
-const getcmd = (command) => {
-  const element = document.getElementById(command).cloneNode(true);
-  element.classList.remove('hidden');
-  element.setAttribute('id', null);
-  return element;
-}
-
-const clearall = () => {
-  terminal.innerHTML = '';
-  const element = document.createElement('span');
-  return element;
-}
-
-const nillcmd = (command) => {
-  const element = document.createElement('span');
-  element.innerText = `-bash: ${command}: command not found`;
-  element.classList.add('error');
-  return element;
-}
-</script>
